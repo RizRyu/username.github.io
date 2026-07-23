@@ -1,0 +1,234 @@
+* {
+    box-sizing: border-box; 
+}
+
+body {
+    background-color: #f8f9fa; 
+    color: #333333;             /* わずかにグレーにして目に優しく */
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Hiragino Sans", "Hiragino Kaku Gothic ProN", sans-serif;
+    margin: 0;
+    padding: 0;
+    line-height: 1.8;           /* 行間を広げて読みやすく */
+    -webkit-font-smoothing: antialiased; 
+}
+
+/* ==========================================
+   2. ヘッダーエリア
+   ========================================== */
+header {
+    background-color: #ffffff;
+    border-bottom: 1px solid #eaebec;
+    position: sticky; 
+    top: 0;
+    z-index: 100;
+}
+
+.header-in {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 16px 20px;
+    display: flex;
+    justify-content: space-between; 
+    align-items: center;
+}
+
+/* サイト名ロゴ */
+.logo {
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    color: #00bb90; 
+}
+
+/* ナビゲーションメニュー */
+header nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+}
+
+header nav li {
+    margin-left: 24px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #666666;
+    cursor: pointer;
+}
+
+/* ヘッダーのリンク装飾（ホバー時にふんわり下線が出る演出） */
+header nav a {
+    color: inherit;
+    text-decoration: none;
+    display: block;
+    position: relative;
+    transition: color 0.2s ease;
+}
+
+header nav li a::after {
+    content: "";
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background-color: #00bb90;
+    transition: width 0.2s ease;
+}
+
+header nav li:hover a {
+    color: #00bb90; 
+}
+
+header nav li:hover a::after {
+    width: 100%;
+}
+
+/* ==========================================
+   3. メインコンテンツエリア
+   ========================================== */
+article {
+    max-width: 720px; 
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* メイン画像 */
+article > img {
+    width: 100%;
+    height: auto;
+    display: block;
+    margin-top: 32px;
+    border-radius: 12px; 
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05); 
+}
+
+/* ウェルカムキャッチコピー */
+.catch {
+    background-color: #ffffff;
+    padding: 32px;
+    border-radius: 12px;
+    margin-top: 24px;
+    border: 1px solid #eaebec;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.02);
+}
+
+.catch h1 {
+    margin-top: 0;
+    margin-bottom: 12px;
+    font-size: 24px;
+    font-weight: 700;
+    color: #111111;
+}
+
+.catch p {
+    margin-bottom: 0;
+    color: #555555;
+    font-size: 15px;
+}
+
+/* ==========================================
+   4. 記事一覧（ノート）セクション
+   ========================================== */
+.article-section {
+    margin-top: 48px;
+}
+
+.article-section h2 {
+    font-size: 18px;
+    font-weight: 700;
+    color: #666666;
+    border-bottom: 1px solid #eaebec;
+    padding-bottom: 12px;
+    margin-bottom: 24px;
+}
+
+/* 記事カード本体（リッチなホバー演出） */
+.card {
+    background-color: #ffffff;
+    border: 1px solid #eaebec;
+    border-radius: 12px;
+    padding: 28px;
+    margin-bottom: 20px;
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease; 
+}
+
+/* マウスホバー時のエフェクト */
+.card:hover {
+    transform: translateY(-4px); 
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.07);
+    border-color: #00bb90; /* 枠線がふんわりグリーンに変化 */
+}
+
+/* カテゴリと日付の並び */
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+}
+
+.category {
+    background-color: #e6f7f3; 
+    color: #00bb90;
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.date {
+    font-size: 13px;
+    color: #999999;
+}
+
+/* 記事タイトル */
+.card h3 {
+    margin: 0 0 12px 0;
+    font-size: 20px;
+    font-weight: 700;
+    color: #111111;
+}
+
+/* 記事本文の抜粋 */
+.card p {
+    color: #666666;
+    font-size: 14px;
+    margin-bottom: 16px;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+}
+
+/* 続きを読むリンクの動き */
+.read-more {
+    color: #00bb90;
+    font-weight: 600;
+    font-size: 14px;
+    text-decoration: none;
+    display: inline-block;
+    transition: transform 0.2s ease;
+}
+
+.card:hover .read-more {
+    transform: translateX(4px); /* カードにマウスを乗せると矢印が少し右へ動く */
+}
+
+/* ==========================================
+   5. フッターエリア
+   ========================================== */
+footer {
+    text-align: center;
+    padding: 40px 20px;
+    margin-top: 60px;
+    border-top: 1px solid #eaebec;
+    color: #777777;
+    font-size: 13px;
+    background-color: #ffffff;
+}
+
+footer address {
+    font-style: normal;
+    margin: 12px 0;
+}
